@@ -1,0 +1,98 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<style>
+    .modal{
+        transition: all 0.3s ease-in-out;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: none;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    
+    }
+
+    .open{
+        pointer-events: auto;
+        opacity: 1;
+
+    }
+
+
+    
+</style>
+
+<body class="bg-gray-200">
+
+    <div class="cont h-50vh   p-8 ">
+
+        <h1 class="font-bold text-4xl mb-8">modal popup project</h1>
+
+        <button id="btn1" class="px-10 py-2 border-2px solid green bg-blue-500 text-white rounded-md hover-pointer hover:bg-blue-600 ">Click</button>
+
+    </div>
+
+    <div class="modal flex items-center justify-center  " id="modal">
+
+         <div class=" popup align-center w-[35%] h-50 bg-white-400 rounded-md px-3 py-4 bg-white   ">
+
+        <div class="header flex justify-between ">
+            <h1 class="text-xl font-semibold">Modal popup</h1>
+            <i class=" ri-close-large-line  text-md font-bold text-gray-600 hover:text-gray-700"></i>
+        </div>
+
+        <p class="text-md py-5 mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora dolores adipisci eius illo rem nostrum!</p>
+
+        <div class="buttons flex  justify-end ">
+            <button class="close px-4 py-2 bg-gray-500 text-white rounded-md text-base mr-3 hover:bg-gray-600">Close</button>
+            <button class="px-4 py-2 bg-blue-500 text-white rounded-md text-base hover:bg-blue-600">Save changes</button>
+        </div>
+    </div>
+
+    </div>
+   
+</body>
+
+<script>
+   let button= document.querySelector("#btn1")
+  let close= document.querySelector(".close")
+  let model=document.querySelector("#modal")
+
+   button.addEventListener("click",function(e){
+    console.log("hello");
+
+
+    e.stopPropagation();
+    modal.classList.remove("hidden");
+    
+});
+
+close.addEventListener("click",function(){
+    console.log("hello");
+     modal.classList.add("hidden");
+    
+   });
+
+
+   document.body.addEventListener("click",function(){
+    console.log("boddy");
+    
+    modal.classList.add("hidden")
+   });
+
+
+</script>
+</html>
